@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <RootNamespace>AimTracker</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OrchardCore.Module.Targets" Version="2.2.*" />
+    <PackageReference Include="OrchardCore.ContentManagement" Version="2.2.*" />
+    <PackageReference Include="OrchardCore.ContentTypes.Abstractions" Version="2.2.*" />
+    <PackageReference Include="OrchardCore.DisplayManagement" Version="2.2.*" />
+    <PackageReference Include="OrchardCore.Navigation.Core" Version="2.2.*" />
+    <PackageReference Include="OrchardCore.Admin.Abstractions" Version="2.2.*" />
+    <PackageReference Include="OrchardCore.Settings" Version="2.2.*" />
+    <PackageReference Include="OrchardCore.Users.Core" Version="2.2.*" />
+    <PackageReference Include="OrchardCore.Notifications.Abstractions" Version="2.2.*" />
+    <PackageReference Include="OrchardCore.Infrastructure" Version="2.2.*" />
+    <PackageReference Include="OrchardCore.Data" Version="2.2.*" />
+    <PackageReference Include="OrchardCore.ResourceManagement" Version="2.2.*" />
+  </ItemGroup>
+
+
+</Project>

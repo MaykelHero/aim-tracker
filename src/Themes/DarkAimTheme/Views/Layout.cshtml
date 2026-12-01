@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@RenderTitleSegments(Site.SiteName, "before")</title>
+    <style asp-name="DarkAimTheme" at="Head"></style>
+    <resources type="Meta" />
+    <resources type="HeadLink" />
+    <resources type="Stylesheet" />
+    <resources type="HeadScript" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="~/">@Site.SiteName</a>
+        <nav>
+            <a href="~/">Home</a>
+            <a href="~/aim/log">Quick log</a>
+            <a href="~/aim/recap">Weekly recap</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a href="~/Admin">Admin</a>
+            }
+            else
+            {
+                <a href="~/Login">Sign in</a>
+            }
+        </nav>
+    </header>
+
+    <div class="notifications">
+        @await RenderSectionAsync("Messages", required: false)
+    </div>
+
+    <main class="site-main">
+        @await RenderSectionAsync("Header", required: false)
+        @await RenderSectionAsync("Content", required: false)
+    </main>
+
+    <footer class="site-footer">
+        Aim Tracker, practice a little every day.
+    </footer>
+
+    <script asp-name="DarkAimThemeScript" at="Foot"></script>
+    <resources type="FootScript" />
+</body>
+</html>

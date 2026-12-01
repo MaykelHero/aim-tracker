@@ -1,0 +1,68 @@
+@model QuickLogViewModel
+@{
+    var percent = Model.Today.DailyMinimum == 0 ? 100 : Math.Min(100, Model.Today.Minutes * 100 / Model.Today.DailyMinimum);
+    var quick = new[] { 5, 10, 15, 20 };
+}
+
+<div class="aim-page">
+    <section class="aim-card aim-today">
+        <h2>Quick log</h2>
+        <div class="aim-big">@Model.Today.Minutes <small>/ @Model.Today.DailyMinimum min today</small></div>
+        <div class="aim-bar"><div class="aim-bar-fill @(Model.Today.GoalReached ? "done" : "")" data-percent="@percent" style="width:@(percent)%"></div></div>
+        <p class="aim-streak">Streak: <strong>@Model.Today.Streak</strong> days <span class="aim-muted">(best @Model.Today.LongestStreak)</span></p>
+    </section>
+
+    <section class="aim-card">
+        <p class="aim-muted">One tap per block of minutes. Play first, log after.</p>
+        @foreach (var group in Model.ExerciseGroups)
+        {
+            <h3>@group.Key</h3>
+            @foreach (var exercise in group)
+            {
+                <form method="post" action="~/aim/log" class="aim-exercise-row">
+                    <span class="aim-exercise-name">@exercise</span>
+                    <input type="hidden" name="exercise" value="@exercise" />
+                    @foreach (var minutes in quick)
+                    {
+                        <button type="submit" name="minutes" value="@minutes" class="aim-button small">+@minutes</button>
+                    }
+                </form>
+            }
+        }
+    </section>
+
+    <section class="aim-card">
+        <h3>Custom entry</h3>
+        <form method="post" action="~/aim/log" class="aim-custom">
+            <label>Exercise
+                <select name="exercise">
+                    @foreach (var pair in ExerciseCatalog.Exercises)
+                    {
+                        <option value="@pair.Key">@pair.Key (@pair.Value)</option>
+                    }
+                </select>
+            </label>
+            <label>Minutes <input type="number" name="minutes" min="1" max="600" value="15" /></label>
+            <label>Voltaic score (only if you benchmarked) <input type="number" name="voltaicScore" step="any" /></label>
+            <button type="submit" class="aim-button">Save</button>
+        </form>
+    </section>
+
+    <section class="aim-card">
+        <h3>Recent</h3>
+        @if (!Model.Recent.Any())
+        {
+            <p class="aim-muted">No sessions yet.</p>
+        }
+        else
+        {
+            <ul class="aim-exercises">
+                @foreach (var session in Model.Recent)
+                {
+                    <li>@session.PlayedOn.ToString("MMM d"): @session.Exercise, <strong>@session.Minutes min</strong></li>
+                }
+            </ul>
+        }
+        <a href="~/aim/recap">Open weekly recap</a>
+    </section>
+</div>

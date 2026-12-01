@@ -1,0 +1,4 @@
+@model AimSessionPartViewModel
+
+<span class="aim-chip aim-@Model.Technique.ToString().ToLowerInvariant()">@Model.Technique</span>
+<strong>@Model.Exercise</strong>, @Model.Minutes min (@Model.PlayedOn?.ToString("yyyy-MM-dd"))

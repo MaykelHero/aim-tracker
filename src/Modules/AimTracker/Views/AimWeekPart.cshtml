@@ -1,0 +1,5 @@
+@model WeekViewModel
+
+<section class="aim-card aim-week">
+    @await Html.PartialAsync("_WeekRecap", Model.Stats)
+</section>

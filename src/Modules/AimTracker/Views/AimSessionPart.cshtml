@@ -1,0 +1,15 @@
+@model AimSessionPartViewModel
+
+<div class="aim-session">
+    <h3>@Model.Exercise</h3>
+    <p>
+        <span class="aim-chip aim-@Model.Technique.ToString().ToLowerInvariant()">@Model.Technique</span>
+        @Model.Minutes min on @Model.PlayedOn?.ToString("yyyy-MM-dd")
+    </p>
+    <dl class="aim-facts">
+        @if (Model.Score != null) { <dt>Score</dt><dd>@Model.Score</dd> }
+        @if (Model.ReactionMs != null) { <dt>Reaction</dt><dd>@Model.ReactionMs ms</dd> }
+        @if (Model.Sensitivity != null) { <dt>Sensitivity</dt><dd>@Model.Sensitivity</dd> }
+        @if (Model.VoltaicScore != null) { <dt>Voltaic score</dt><dd>@Model.VoltaicScore</dd> }
+    </dl>
+</div>

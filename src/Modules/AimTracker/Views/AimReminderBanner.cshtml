@@ -1,0 +1,7 @@
+@model ReminderBannerViewModel
+
+<div class="aim-banner" role="status">
+    <strong>@Model.Stats.MinutesLeft min</strong> of aim practice left today to keep your
+    <strong>@Model.Stats.Streak</strong> day streak.
+    <a href="~/aim/log">Log practice</a>
+</div>

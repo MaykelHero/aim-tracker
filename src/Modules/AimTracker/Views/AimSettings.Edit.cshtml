@@ -1,0 +1,22 @@
+@model AimSettingsViewModel
+
+<div class="mb-3">
+    <label asp-for="DailyMinimumMinutes" class="form-label">Daily minimum (minutes, counts for the streak)</label>
+    <input asp-for="DailyMinimumMinutes" type="number" class="form-control" />
+    <span asp-validation-for="DailyMinimumMinutes" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="WeeklyClickingTarget" class="form-label">Weekly target, clicking (minutes)</label>
+    <input asp-for="WeeklyClickingTarget" type="number" class="form-control" />
+    <span asp-validation-for="WeeklyClickingTarget" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="WeeklyTrackingTarget" class="form-label">Weekly target, tracking (minutes)</label>
+    <input asp-for="WeeklyTrackingTarget" type="number" class="form-control" />
+    <span asp-validation-for="WeeklyTrackingTarget" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="WeeklySwitchingTarget" class="form-label">Weekly target, switching (minutes)</label>
+    <input asp-for="WeeklySwitchingTarget" type="number" class="form-control" />
+    <span asp-validation-for="WeeklySwitchingTarget" class="text-danger"></span>
+</div>

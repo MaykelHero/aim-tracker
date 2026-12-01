@@ -1,0 +1,197 @@
+{
+  "name": "Aim Tracker",
+  "displayName": "Aim Tracker",
+  "description": "Sets up the Aim Tracker site: practice module, dark theme, homepage with today and weekly widgets.",
+  "author": "Taha",
+  "website": "",
+  "version": "1.0.0",
+  "issetuprecipe": true,
+  "categories": [
+    "default"
+  ],
+  "tags": [
+    "aim",
+    "tracker"
+  ],
+  "variables": {},
+  "steps": [
+    {
+      "name": "feature",
+      "enable": [
+        "OrchardCore.Admin",
+        "OrchardCore.AdminMenu",
+        "OrchardCore.Autoroute",
+        "OrchardCore.ContentTypes",
+        "OrchardCore.Contents",
+        "OrchardCore.Html",
+        "OrchardCore.Layers",
+        "OrchardCore.Settings",
+        "OrchardCore.Rules",
+        "OrchardCore.Title",
+        "OrchardCore.Users",
+        "OrchardCore.Widgets",
+        "OrchardCore.AuditTrail",
+        "OrchardCore.Queries",
+        "OrchardCore.BackgroundTasks",
+        "TheAdmin",
+        "AimTracker",
+        "DarkAimTheme",
+        "OrchardCore.Navigation",
+        "OrchardCore.Roles",
+        "OrchardCore.Placements",
+        "OrchardCore.ContentFields",
+        "OrchardCore.HomeRoute"
+      ],
+      "disable": []
+    },
+    {
+      "name": "settings",
+      "HomeRoute": {
+        "Action": "Display",
+        "Controller": "Item",
+        "Area": "OrchardCore.Contents",
+        "ContentItemId": "aimhome000000000000000000"
+      },
+      "AppendVersion": true,
+      "SiteName": "Aim Tracker",
+      "PageTitleFormat": "{% page_title Site.SiteName, position: \"after\", separator: \" | \" %}",
+      "TimeZone": "Europe/Budapest"
+    },
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "Page",
+          "DisplayName": "Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ ContentItem | display_text | slugify }}"
+                }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2",
+                  "Editor": "Wysiwyg"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ContentParts": []
+    },
+    {
+      "name": "Layers",
+      "Layers": [
+        {
+          "Name": "Homepage",
+          "Description": "The widgets of the start page.",
+          "LayerRule": {
+            "Name": "Rule",
+            "ConditionId": "aimhomelayerrule0000000000",
+            "Conditions": [
+              {
+                "Name": "HomepageCondition",
+                "ConditionId": "aimhomecondition0000000000",
+                "Value": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "data": [
+        {
+          "ContentItemId": "aimhome000000000000000000",
+          "ContentItemVersionId": "aimhomev00000000000000000",
+          "ContentType": "Page",
+          "DisplayText": "Aim Tracker",
+          "Latest": true,
+          "Published": true,
+          "Owner": "admin",
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Aim Tracker"
+          },
+          "AutoroutePart": {
+            "Path": "home",
+            "SetHomepage": true
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Practice a little every day. Log minutes after each Aimlabs block and check the weekly checklist before Sunday 23:59.</p>"
+          }
+        },
+        {
+          "ContentItemId": "aimtodaywidget0000000000",
+          "ContentItemVersionId": "aimtodaywidgetv000000000",
+          "ContentType": "AimTodayWidget",
+          "DisplayText": "Today",
+          "Latest": true,
+          "Published": true,
+          "Owner": "admin",
+          "Author": "admin",
+          "AimTodayPart": {},
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 1,
+            "Zone": "Content",
+            "Layer": "Homepage"
+          }
+        },
+        {
+          "ContentItemId": "aimweekwidget00000000000",
+          "ContentItemVersionId": "aimweekwidgetv0000000000",
+          "ContentType": "AimWeekWidget",
+          "DisplayText": "This week",
+          "Latest": true,
+          "Published": true,
+          "Owner": "admin",
+          "Author": "admin",
+          "AimWeekPart": {},
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 2,
+            "Zone": "Content",
+            "Layer": "Homepage"
+          }
+        }
+      ]
+    },
+    {
+      "name": "themes",
+      "Site": "DarkAimTheme",
+      "Admin": "TheAdmin"
+    }
+  ]
+}

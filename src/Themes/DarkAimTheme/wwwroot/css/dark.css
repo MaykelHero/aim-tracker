@@ -1,0 +1,101 @@
+:root {
+  --bg: #0f1115;
+  --panel: #181b22;
+  --line: #2a2f3a;
+  --text: #e8eaf0;
+  --muted: #8b93a7;
+  --accent: #58cc02;
+  --clicking: #ff6b6b;
+  --tracking: #4dabf7;
+  --switching: #ffd43b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--accent); }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .brand { font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--text); }
+.site-header nav a { margin-left: 1rem; text-decoration: none; }
+
+.site-main { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.site-footer { text-align: center; color: var(--muted); padding: 1.5rem; }
+.notifications { max-width: 760px; margin: 0 auto; padding: 0 1rem; }
+
+.aim-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.aim-card h2, .aim-card h3 { margin-top: 0; }
+.aim-big { font-size: 2.4rem; font-weight: 700; }
+.aim-big small { font-size: 1rem; color: var(--muted); font-weight: 400; }
+.aim-muted { color: var(--muted); font-weight: 400; }
+.aim-missing { color: var(--clicking); }
+.aim-up { color: var(--accent); }
+.aim-down { color: var(--clicking); }
+
+.aim-bar { height: 12px; background: var(--line); border-radius: 8px; overflow: hidden; margin: 0.5rem 0; }
+.aim-bar-fill { height: 100%; background: var(--tracking); border-radius: 8px; transition: width 0.8s ease; }
+.aim-bar-fill.done { background: var(--accent); }
+
+.aim-row { display: flex; justify-content: space-between; }
+.aim-checklist, .aim-exercises { list-style: none; padding: 0; margin: 0 0 1rem; }
+.aim-checklist li { margin-bottom: 0.9rem; }
+.aim-exercises li { padding: 0.25rem 0; border-bottom: 1px solid var(--line); }
+
+.aim-chip { display: inline-block; font-size: 0.75rem; padding: 0.05rem 0.5rem; border-radius: 999px; color: #111; }
+.aim-clicking { background: var(--clicking); }
+.aim-tracking { background: var(--tracking); }
+.aim-switching { background: var(--switching); }
+
+.aim-button {
+  display: inline-block;
+  background: var(--accent);
+  color: #0b1a00;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.aim-button.small { padding: 0.35rem 0.7rem; margin-left: 0.3rem; }
+.aim-button.secondary { background: var(--line); color: var(--text); }
+
+.aim-exercise-row { display: flex; align-items: center; padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+.aim-exercise-name { flex: 1; }
+
+.aim-custom label { display: block; margin-bottom: 0.75rem; }
+.aim-custom input, .aim-custom select { display: block; width: 100%; padding: 0.45rem; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; }
+
+.aim-nav { display: flex; justify-content: space-between; margin-bottom: 0.75rem; }
+.aim-demo { text-align: center; margin-top: 1rem; }
+
+.aim-banner {
+  background: #2a2208;
+  border: 1px solid var(--switching);
+  color: var(--switching);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+}

@@ -1,0 +1,19 @@
+@model WeekStats
+
+<div class="aim-page">
+    <div class="aim-nav">
+        <a href="~/aim/recap?week=@(Model.WeekOffset - 1)">Previous week</a>
+        @if (!Model.IsCurrentWeek)
+        {
+            <a href="~/aim/recap?week=@(Model.WeekOffset + 1)">Next week</a>
+        }
+    </div>
+
+    <section class="aim-card">
+        @await Html.PartialAsync("_WeekRecap", Model)
+    </section>
+
+    <form method="post" action="~/aim/demo" class="aim-demo">
+        <button type="submit" class="aim-button secondary">Add demo data</button>
+    </form>
+</div>

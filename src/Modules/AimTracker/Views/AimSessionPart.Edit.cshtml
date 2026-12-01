@@ -1,0 +1,38 @@
+@model AimSessionPartViewModel
+
+<div class="mb-3">
+    <label asp-for="Exercise" class="form-label">Exercise</label>
+    <select asp-for="Exercise" asp-items="Model.Exercises" class="form-select"></select>
+    <span asp-validation-for="Exercise" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="mb-3 col-md-6">
+        <label asp-for="Minutes" class="form-label">Minutes played</label>
+        <input asp-for="Minutes" type="number" min="1" max="600" class="form-control" />
+        <span asp-validation-for="Minutes" class="text-danger"></span>
+    </div>
+    <div class="mb-3 col-md-6">
+        <label asp-for="PlayedOn" class="form-label">Date</label>
+        <input asp-for="PlayedOn" type="date" class="form-control" />
+        <span asp-validation-for="PlayedOn" class="text-danger"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="mb-3 col-md-4">
+        <label asp-for="Score" class="form-label">Best score (optional)</label>
+        <input asp-for="Score" type="number" step="any" class="form-control" />
+    </div>
+    <div class="mb-3 col-md-4">
+        <label asp-for="ReactionMs" class="form-label">Reaction time ms (optional)</label>
+        <input asp-for="ReactionMs" type="number" class="form-control" />
+    </div>
+    <div class="mb-3 col-md-4">
+        <label asp-for="Sensitivity" class="form-label">Sensitivity (optional)</label>
+        <input asp-for="Sensitivity" type="number" step="any" class="form-control" />
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="VoltaicScore" class="form-label">Voltaic rank score (optional)</label>
+    <input asp-for="VoltaicScore" type="number" step="any" class="form-control" />
+    <span class="hint">Only fill this in on days you benchmarked.</span>
+</div>

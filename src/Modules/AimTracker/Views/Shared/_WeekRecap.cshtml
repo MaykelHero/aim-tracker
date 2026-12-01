@@ -1,0 +1,76 @@
+@model WeekStats
+
+<h2>
+    Week @Model.WeekStart.ToString("MMM d") to @Model.WeekEnd.ToString("MMM d")
+    <small class="aim-muted">@(Model.TotalMinutes / 60)h @(Model.TotalMinutes % 60)m total</small>
+</h2>
+
+@if (Model.IsCurrentWeek)
+{
+    <p class="aim-muted">@Model.DaysLeft day(s) left until Sunday 23:59.</p>
+}
+
+<h3>Checklist by technique</h3>
+<ul class="aim-checklist">
+    @foreach (var technique in Model.Techniques)
+    {
+        <li class="@(technique.Done ? "done" : "open")">
+            <div class="aim-row">
+                <span>@(technique.Done ? "Done" : "Open") · @technique.Technique</span>
+                <span>@technique.Minutes / @technique.Target min</span>
+            </div>
+            <div class="aim-bar"><div class="aim-bar-fill @(technique.Done ? "done" : "")" data-percent="@technique.Percent" style="width:@(technique.Percent)%"></div></div>
+            @if (!technique.Done && Model.IsCurrentWeek)
+            {
+                <span class="aim-muted">@technique.Remaining min still missing</span>
+            }
+        </li>
+    }
+</ul>
+
+<h3>Practiced</h3>
+@if (!Model.Exercises.Any())
+{
+    <p class="aim-muted">Nothing logged this week yet.</p>
+}
+else
+{
+    <ul class="aim-exercises">
+        @foreach (var exercise in Model.Exercises)
+        {
+            <li><span class="aim-chip aim-@exercise.Technique.ToString().ToLowerInvariant()">@exercise.Technique</span> @exercise.Exercise <strong>@exercise.Minutes min</strong></li>
+        }
+    </ul>
+    <p>Most practiced: <strong>@Model.MostPracticed</strong></p>
+}
+
+<h3>Not practiced yet</h3>
+@if (!Model.NotPracticed.Any())
+{
+    <p>Every exercise of the playlist was played this week.</p>
+}
+else
+{
+    <p class="aim-missing">@string.Join(", ", Model.NotPracticed)</p>
+}
+
+<h3>Voltaic rank score</h3>
+@if (Model.VoltaicScore == null)
+{
+    <p class="aim-muted">No benchmark score logged this week.</p>
+}
+else
+{
+    <p>
+        <strong>@Model.VoltaicScore</strong>
+        @if (Model.PreviousVoltaicScore != null)
+        {
+            var change = Model.VoltaicScore.Value - Model.PreviousVoltaicScore.Value;
+            <span class="@(change >= 0 ? "aim-up" : "aim-down")">@(change >= 0 ? "+" : "")@change.ToString("0.#") vs last week</span>
+        }
+        else
+        {
+            <span class="aim-muted">no score last week to compare</span>
+        }
+    </p>
+}
