@@ -31,8 +31,8 @@ public class LoginGreeting : ILoginFormEvent
         var today = await _stats.GetTodayAsync();
 
         var text = today.GoalReached
-            ? $"Daily goal done. Streak: {today.Streak} days."
-            : $"Streak: {today.Streak} days. {today.MinutesLeft} min left to keep it today.";
+            ? $"Daily goal done. Streak: {today.Streak} {(today.Streak == 1 ? "day" : "days")}."
+            : $"Streak: {today.Streak} {(today.Streak == 1 ? "day" : "days")}. {today.MinutesLeft} min left to keep it today.";
 
         await _notifier.InformationAsync(new LocalizedHtmlString(text, text));
     }

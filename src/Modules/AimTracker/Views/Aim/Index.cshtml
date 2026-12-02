@@ -9,7 +9,7 @@
         <h2>Quick log</h2>
         <div class="aim-big">@Model.Today.Minutes <small>/ @Model.Today.DailyMinimum min today</small></div>
         <div class="aim-bar"><div class="aim-bar-fill @(Model.Today.GoalReached ? "done" : "")" data-percent="@percent" style="width:@(percent)%"></div></div>
-        <p class="aim-streak">Streak: <strong>@Model.Today.Streak</strong> days <span class="aim-muted">(best @Model.Today.LongestStreak)</span></p>
+        <p class="aim-streak">Streak: <strong>@Model.Today.Streak</strong> @(Model.Today.Streak == 1 ? "day" : "days") <span class="aim-muted">(best @Model.Today.LongestStreak)</span></p>
     </section>
 
     <section class="aim-card">

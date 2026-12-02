@@ -17,6 +17,6 @@
             <span>@Model.Stats.MinutesLeft min left to keep your streak.</span>
         }
     </p>
-    <p class="aim-streak">Streak: <strong>@Model.Stats.Streak</strong> days <span class="aim-muted">(best @Model.Stats.LongestStreak)</span></p>
+    <p class="aim-streak">Streak: <strong>@Model.Stats.Streak</strong> @(Model.Stats.Streak == 1 ? "day" : "days") <span class="aim-muted">(best @Model.Stats.LongestStreak)</span></p>
     <a class="aim-button" href="~/aim/log">Quick log</a>
 </section>
